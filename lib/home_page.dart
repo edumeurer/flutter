@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/widgets/welcome_text.dart';
+import 'widgets/app_title.dart';
+import 'widgets/custom_button.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  @override
+  void _handleButtonClick() {
+    print('Botao pressionado');
+  }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Bem Vindo ao Flutter'),
-      ),
-      body: const Center(
-        child: WelcomeText(),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          print('Botão Pressionado!');
-        },
-        child: const Icon(Icons.add),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const AppTitle(),
+            const SizedBox(height: 20),
+            CustomButton(
+              text: 'Clique aqui',
+              onPressed: _handleButtonClick,
+            ),
+          ],
+        ),
       ),
     );
   }
